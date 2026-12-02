@@ -74,10 +74,10 @@ function HouseholdDetailView({
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*]:min-w-0">
         <div className="space-y-6">
-          <Surface title="Helpers" flush>
+          <Surface title="Members" flush>
             {household.helpers.length === 0 ? (
               <div className="px-5 pb-5 sm:px-6">
-                <EmptyState title="No helpers yet">
+                <EmptyState title="No members yet">
                   The manager hasn't invited anyone from the household app.
                 </EmptyState>
               </div>

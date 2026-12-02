@@ -76,7 +76,7 @@ function Platform({ d }: { d: DashboardData }) {
           href="/users"
         />
         <Figure
-          label="Helpers working"
+          label="Members working"
           value={d.helpersActive}
           note={`${d.helpersInvited} invited, ${d.helpersEnded} ended`}
           href="/users"

@@ -89,7 +89,7 @@ describe("UsersPage (FR-US-1, FR-US-2)", () => {
   it("filters by kind on the server", async () => {
     renderPage();
     await screen.findAllByRole("link", { name: "Ana Reyes" });
-    fireEvent.click(screen.getByRole("radio", { name: "Helpers" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Members" }));
     await waitFor(() =>
       expect(m.list).toHaveBeenLastCalledWith({ data: { page: 0, kind: "helper" } }),
     );

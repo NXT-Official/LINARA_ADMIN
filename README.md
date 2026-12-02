@@ -3,10 +3,10 @@
 The business-facing web console for the Linara platform: dashboard, CRM, user
 and household lookup, account actions, support tickets, payout triage, AI usage
 and the audit log. Used by the client's business team, never by household
-managers or helpers.
+managers or members.
 
 It is the third Linara app, beside `../LINARA` (household web app, schema owner)
-and `../LINARA_MOBILE` (helper app). It shares their Supabase project and owns
+and `../LINARA_MOBILE` (members' app). It shares their Supabase project and owns
 only its own `staff_`, `crm_` and `support_` tables.
 
 **Status:** Phase 0 (setup) done. Frontend design in progress on sample data.
@@ -49,16 +49,24 @@ pass (spec §11).
 
 ## Environments
 
-| Branch        | Deployment       | Database                               | `APP_ENV`     |
-| ------------- | ---------------- | -------------------------------------- | ------------- |
-| `development` | Vercel (dev)     | Supabase **linara dev**                | `development` |
-| `staging`     | Vercel (staging) | No staging project yet (OQ-10)         | `staging`     |
-| `production`  | Vercel (prod)    | Supabase **linara prod**               | `production`  |
+| Branch        | Deployment       | Database                                        | `APP_ENV`     |
+| ------------- | ---------------- | ----------------------------------------------- | ------------- |
+| `development` | Vercel (dev)     | Supabase **linara dev** (`tueckh`)              | `development` |
+| `staging`     | Vercel (staging) | Supabase **linara dev** (no staging database)   | `staging`     |
+| `production`  | Vercel (prod)    | Supabase **linara-staging** (`yipleb`), live    | `production`  |
+
+**Current state (2 December 2026).** Since 5 November 2026 the Supabase project
+named "linara-staging" (ref starts `yipleb`) is the **live database**: the live
+site, the production console and both Android builds use it. **linara dev** is
+the only rehearsal database; there is no separate staging database (spec OQ-10).
+Schema changes are SQL files run by hand, development first. Earlier versions of
+this table called the live project "linara prod" and said staging had no project
+yet.
 
 Work lands on `development` and is promoted one way: `development` to
-`staging` to `production`. Each deployment holds only its own environment's
-keys; a production key never goes into a development or staging deployment
-(spec S-8, S-26).
+`staging` to `production`. The database does not follow branches. Each
+deployment holds only its own environment's keys; a live key never goes into a
+development or staging deployment (spec S-8, S-26).
 
 The two Supabase projects are shared with LINARA web and LINARA_MOBILE. A
 local `.env` always points at **linara dev**.

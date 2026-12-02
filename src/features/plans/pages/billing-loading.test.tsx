@@ -48,7 +48,7 @@ async function live(): Promise<LiveBilling> {
     state: {
       ...SAMPLE_CATALOG,
       plans: SAMPLE_CATALOG.plans.map((p) =>
-        p.id === "normal" ? { ...p, content: { ...p.content, name: "Normal (live)" } } : p,
+        p.id === "normal" ? { ...p, content: { ...p.content, name: "Pro (live)" } } : p,
       ),
       subscriptions: [],
       payments: [],
@@ -86,10 +86,10 @@ describe("billing screens before the first read answers", () => {
     const { PlansPage } = await import("./plans-page");
     render(<PlansPage />);
     expect(screen.getByText("Loading plans")).toBeInTheDocument();
-    expect(screen.queryByText("Normal")).not.toBeInTheDocument();
+    expect(screen.queryByText("Pro")).not.toBeInTheDocument();
     await settle(await live());
     expect(screen.queryByText("Loading plans")).not.toBeInTheDocument();
-    expect(screen.getAllByText("Normal (live)").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Pro (live)").length).toBeGreaterThan(0);
   });
 
   it("a plan opened by its link loads instead of saying it isn't there", async () => {
@@ -99,7 +99,7 @@ describe("billing screens before the first read answers", () => {
     expect(screen.queryByText("Plan not found")).not.toBeInTheDocument();
     await asked();
     await settle(await live());
-    expect(screen.getAllByDisplayValue("Normal (live)").length).toBeGreaterThan(0);
+    expect(screen.getAllByDisplayValue("Pro (live)").length).toBeGreaterThan(0);
   });
 
   it("Global switches shows a skeleton first", async () => {

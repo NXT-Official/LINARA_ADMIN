@@ -92,7 +92,7 @@ describe("validateContent", () => {
     expect(validateContent({ ...free, name: "" }, others).name).toBeDefined();
     expect(validateContent({ ...free, name: " \t " }, others).name).toBeDefined();
     expect(validateContent({ ...free, name: "x".repeat(41) }, others).name).toBeDefined();
-    expect(validateContent({ ...free, name: "  normal " }, others).name).toMatch(/already/);
+    expect(validateContent({ ...free, name: "  pro " }, others).name).toMatch(/already/);
   });
 
   it("counts characters, not UTF-16 units, so an emoji name of 40 is allowed", () => {
@@ -140,7 +140,7 @@ describe("validateContent", () => {
 /** The sample plus a new, unpriced draft: every sample plan is published. */
 const WITH_DRAFT = ok(run(SAMPLE_CATALOG, { type: "create_plan", id: "family", name: "Family" }));
 
-describe("a kasambahay's rights are on every plan (RA 10361)", () => {
+describe("a member's rights are on every plan (RA 10361)", () => {
   const RIGHTS = ["time_off", "after_hours", "work_record"] as const;
 
   it("every sample plan, and a brand-new draft, includes leave, rest owed and her record", () => {

@@ -21,10 +21,10 @@ type View = "all" | UserKind;
 
 const VIEWS: { value: View; label: string }[] = [
   { value: "all", label: "All" },
-  { value: "primary_manager", label: "Primary managers" },
+  { value: "primary_manager", label: "Main managers" },
   { value: "co_manager", label: "Co-managers" },
-  { value: "remote_admin", label: "Remote admins" },
-  { value: "helper", label: "Helpers" },
+  { value: "remote_admin", label: "Remote managers" },
+  { value: "helper", label: "Members" },
 ];
 
 const columns: Column<UserRow>[] = [
@@ -106,7 +106,7 @@ export function UsersPage() {
     <>
       <PageHeader
         title="Users"
-        description="Everyone with a Linara account: household managers and helpers."
+        description="Everyone with a Linara account: household managers and members."
         actions={
           <>
             <RefreshButton queryKeys={[["users"]]} updatedAt={dataUpdatedAt} />

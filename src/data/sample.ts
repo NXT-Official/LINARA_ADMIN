@@ -396,20 +396,20 @@ export const contacts: Contact[] = [
     lostReason: null,
     userId: "u-1",
     ownerId: "s-1",
-    tags: ["OFW family", "two homes"],
+    tags: ["OFW household", "two homes"],
     createdAt: ago(130),
     activities: [
       {
         id: "a-1",
         kind: "call",
-        body: "Asked about adding a third helper for the Batangas house. Wants to know if pay can be split between homes.",
+        body: "Asked about adding a third member for the Batangas house. Wants to know if pay can be split between homes.",
         occurredAt: ago(2),
         authorId: "s-1",
       },
       {
         id: "a-2",
         kind: "message",
-        body: "Sent the guide on shared helpers.",
+        body: "Sent the guide on shared members.",
         occurredAt: ago(9),
         authorId: "s-1",
       },
@@ -505,7 +505,7 @@ export const contacts: Contact[] = [
       {
         id: "a-4",
         kind: "call",
-        body: "Has a live-out helper three days a week. Interested in the payslip feature.",
+        body: "Has a live-out member three days a week. Interested in the payslip feature.",
         occurredAt: ago(5),
         authorId: "s-2",
       },
@@ -537,7 +537,7 @@ export const contacts: Contact[] = [
       {
         id: "a-5",
         kind: "meeting",
-        body: "Video call. Works in Dubai, parents in Laguna with one helper. Wants to see the day's board from abroad.",
+        body: "Video call. Works in Dubai, parents in Laguna with one member. Wants to see the day's board from abroad.",
         occurredAt: ago(4),
         authorId: "s-1",
       },
@@ -569,7 +569,7 @@ export const contacts: Contact[] = [
       {
         id: "a-6",
         kind: "message",
-        body: "Signed up. No helper invited yet.",
+        body: "Signed up. No member invited yet.",
         occurredAt: ago(3),
         authorId: "s-2",
       },
@@ -578,7 +578,7 @@ export const contacts: Contact[] = [
       {
         id: "f-5",
         dueAt: ahead(0, 4),
-        note: "Walk her through inviting a helper",
+        note: "Walk them through inviting a member",
         assigneeId: "s-2",
         doneAt: null,
       },
@@ -592,7 +592,7 @@ export const contacts: Contact[] = [
     source: "referral",
     consentBasis: null,
     leadStage: "lost",
-    lostReason: "Helper prefers paper payslips",
+    lostReason: "Member prefers paper payslips",
     userId: null,
     ownerId: "s-1",
     tags: ["referral-Santos"],
@@ -704,7 +704,7 @@ export const tickets: Ticket[] = [
   {
     id: "t-2",
     ref: 1041,
-    subject: "Helper can't claim invite code",
+    subject: "Member can't claim invite code",
     body: "Code shows as expired. Manager created it yesterday.",
     channel: "viber",
     category: "account",
@@ -721,7 +721,7 @@ export const tickets: Ticket[] = [
       {
         id: "n-2",
         authorId: "s-2",
-        body: "Waiting for the helper to try again with the new code.",
+        body: "Waiting for the member to try again with the new code.",
         createdAt: ago(0, 20),
       },
     ],
@@ -748,7 +748,7 @@ export const tickets: Ticket[] = [
     id: "t-4",
     ref: 1039,
     subject: "Board doesn't load on an old Android phone",
-    body: "Helper's phone shows a blank screen after the splash.",
+    body: "Member's phone shows a blank screen after the splash.",
     channel: "phone",
     category: "app_bug",
     priority: "low",
@@ -779,7 +779,7 @@ export const deletionRequests: DeletionRequest[] = [
     requestedAt: ago(26),
     status: "pending",
     finishedAt: null,
-    blockers: ["Last manager of Aquino residence, Davao, which still has 1 active helper"],
+    blockers: ["Last manager of Aquino residence, Davao, which still has 1 active member"],
   },
   {
     id: "d-2",
@@ -886,7 +886,7 @@ export const auditLog: AuditEntry[] = [
     action: "user.suspended",
     targetType: "user",
     targetId: "u-6",
-    reason: "Reported for harassing the household's helper",
+    reason: "Reported for harassing the household's member",
     at: ago(4),
   },
   {

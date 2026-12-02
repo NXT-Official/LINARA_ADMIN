@@ -36,7 +36,7 @@ const BLOCKER_TEXT: Record<DeletionBlocker, string> = {
   console_admin: "This account is on the console team. Manage it on the Team screen.",
   active_employment: "Still employed: the household has to end the job, with final pay, first.",
   last_manager_with_helpers:
-    "Last manager of a household that still has a helper working: the household has to end each job, with final pay, first.",
+    "Last manager of a household that still has a member working: the household has to end each job, with final pay, first.",
 };
 
 // A console team member has a login but no Linara profile, so no name either.
@@ -106,7 +106,7 @@ function ProcessDialog({
                 <li>
                   Each job with its payslips, hours and leave, which the household must keep by law
                 </li>
-                <li>Tasks a helper did</li>
+                <li>Tasks a member did</li>
                 <li>Dates and stages on the CRM contact, without the person</li>
                 <li>An audit entry with ids only</li>
               </ul>

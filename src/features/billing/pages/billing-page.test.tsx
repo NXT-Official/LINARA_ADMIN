@@ -97,7 +97,7 @@ describe("BillingPage (D40, D47)", () => {
     render(<BillingPage />);
     openSubscription("Santos home, Quezon City");
     expect(top().getByText("New price: ₱249 a month")).toBeInTheDocument();
-    const qty = top().getByLabelText(/Extra kasambahay/);
+    const qty = top().getByLabelText(/Extra member/);
     fireEvent.change(qty, { target: { value: "3" } });
     expect(top().getByText("New price: ₱349 a month")).toBeInTheDocument();
     for (const bad of ["11", "-1", "1.5", "x"]) {
@@ -124,6 +124,6 @@ describe("BillingPage (D40, D47)", () => {
     openSubscription("Gonzales home, Pasig");
     fireEvent.click(top().getAllByRole("combobox")[0]);
     const options = (await screen.findAllByRole("option")).map((o) => o.textContent);
-    expect(options).toEqual(["Free", "Normal"]);
+    expect(options).toEqual(["Free", "Pro"]);
   });
 });

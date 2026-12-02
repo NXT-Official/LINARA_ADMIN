@@ -33,7 +33,7 @@ const TARGET_LABEL: Record<string, string> = {
   payout: "Payout",
   export: "Export",
   import: "Import",
-  helper: "Helper",
+  helper: "Member",
   auth: "Sign-in",
 };
 

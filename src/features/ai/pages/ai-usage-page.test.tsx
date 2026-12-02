@@ -106,7 +106,7 @@ describe("AiUsagePage (FR-AI-1, FR-AI-2)", () => {
 
   it("features use their labels, unknown ones as stored", async () => {
     renderPage();
-    expect(await screen.findByText("Quick Utos")).toBeInTheDocument();
+    expect(await screen.findByText("Quick requests")).toBeInTheDocument();
     expect(screen.getByText("Routine writer")).toBeInTheDocument();
     expect(screen.getByText("new-thing")).toBeInTheDocument();
     expect(screen.getByText("Last 24 hours, 10 calls")).toBeInTheDocument();
@@ -129,7 +129,7 @@ describe("AiUsagePage (FR-AI-1, FR-AI-2)", () => {
 
   it("limit hits say which limit and when", async () => {
     renderPage();
-    expect(await screen.findByText(/60 an hour on Quick Utos/)).toBeInTheDocument();
+    expect(await screen.findByText(/60 an hour on Quick requests/)).toBeInTheDocument();
     expect(screen.getByText(/300 in a day/)).toBeInTheDocument();
   });
 
@@ -141,7 +141,7 @@ describe("AiUsagePage (FR-AI-1, FR-AI-2)", () => {
 
   it("has three exports", async () => {
     renderPage();
-    await screen.findByText("Quick Utos");
+    await screen.findByText("Quick requests");
     expect(new Set(m.exports)).toEqual(
       new Set(["ai-calls-by-feature", "ai-top-users", "ai-limit-hits"]),
     );

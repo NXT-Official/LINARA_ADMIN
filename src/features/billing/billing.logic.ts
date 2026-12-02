@@ -212,14 +212,14 @@ export function billingReducer(
   }
 }
 
-/** "Normal, monthly" or "Premium, yearly". */
+/** "Pro, monthly" or "Premium, yearly". */
 export function planLabel(state: CatalogState, sub: Subscription): string {
   const name = state.plans.find((p) => p.id === sub.planId)?.content.name ?? "Unknown plan";
   const cycle = { monthly: "monthly", annual: "yearly", one_time: "one-time" }[sub.cycle];
   return sub.amount === 0 ? name : `${name}, ${cycle}`;
 }
 
-/** "+1 kasambahay, +2 households", or "" with none. */
+/** "Extra member × 1, Extra household × 2", or "" with none. */
 export function addonsLabel(addons: Addon[], items: SubscriptionAddon[]): string {
   return items
     .filter((i) => i.quantity > 0)

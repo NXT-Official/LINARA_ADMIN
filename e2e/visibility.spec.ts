@@ -36,15 +36,15 @@ test.describe("visibility", () => {
 
   test("revealing a wage is recorded", async ({ page }) => {
     await page.goto("/users");
-    await page.getByRole("radio", { name: "Helpers" }).click();
+    await page.getByRole("radio", { name: "Members" }).click();
     // Wait for the filtered list: the previous rows stay on screen while it loads.
     const firstRow = page.locator(tableRows).first();
-    await expect(firstRow).toContainText("Helper");
+    await expect(firstRow).toContainText("Member");
     await firstRow.getByRole("link").first().click();
-    await expect(page.getByText("Every household this helper works or worked in.")).toBeVisible();
+    await expect(page.getByText("Every household this member works or worked in.")).toBeVisible();
     const show = page.getByRole("button", { name: /monthly wage$/ }).first();
     if (!(await show.isVisible().catch(() => false))) {
-      test.skip(true, "this helper has no job");
+      test.skip(true, "this member has no job");
     }
     await show.click();
     await expect(page.getByRole("button", { name: /monthly wage$/ })).toHaveCount(0);

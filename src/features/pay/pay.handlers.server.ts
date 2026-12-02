@@ -23,7 +23,7 @@ export type RevealedPay =
   | { field: "wage"; monthlyRate: number | null }
   | { field: "account"; payoutAccount: PayoutAccount | null };
 
-const NOT_FOUND = "That helper doesn't exist.";
+const NOT_FOUND = "That member doesn't exist.";
 const AUDIT_FIELD: Record<PayField, string> = { wage: "monthly_rate", account: "payout_account" };
 
 /**

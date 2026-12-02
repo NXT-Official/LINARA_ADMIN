@@ -441,7 +441,7 @@ function PlanEditor({ plan }: { plan: Plan }) {
 
           <Surface
             title="Features"
-            description="What the plan unlocks. The list is fixed: a new feature needs a code change first. A kasambahay's rest, leave and record are on every plan."
+            description="What the plan unlocks. The list is fixed: a new feature needs a code change first. A member's rest, leave and record are on every plan."
           >
             <fieldset disabled={locked} className="-my-2.5 divide-y divide-border">
               <legend className="sr-only">Features</legend>
@@ -472,7 +472,7 @@ function PlanEditor({ plan }: { plan: Plan }) {
 
           <Surface
             title="Limits"
-            description="Kasambahay count once across all of a manager's households. Add-ons raise these."
+            description="Members count once across all of a manager's households. Add-ons raise these."
           >
             <fieldset disabled={locked} className="divide-y divide-border">
               <legend className="sr-only">Limits</legend>

@@ -14,10 +14,10 @@ import type {
 } from "./types";
 
 export const USER_KIND_LABEL: Record<UserKind, string> = {
-  primary_manager: "Primary manager",
+  primary_manager: "Main manager",
   co_manager: "Co-manager",
-  remote_admin: "Remote admin",
-  helper: "Helper",
+  remote_admin: "Remote manager",
+  helper: "Member",
 };
 
 export const HELPER_STATUS_LABEL: Record<HelperStatus, string> = {
@@ -95,12 +95,12 @@ export const PAYOUT_PROBLEM_LABEL: Record<PayoutKind, string> = {
   unclear: "Unclear",
   stuck: "Stuck sending",
   no_answer: "No answer from Xendit",
-  disputed: "Disputed by helper",
+  disputed: "Disputed by member",
 };
 
 /** LINARA's AI edge functions (add-ai-call-limits.sql). Unknown ones show as stored. */
 export const AI_FEATURE_LABEL: Record<string, string> = {
-  "route-utos": "Quick Utos",
+  "route-utos": "Quick requests",
   "generate-sop": "Routine writer",
   "parse-scheduler": "Scheduling",
   "simplify-sop": "Routine simplifier",

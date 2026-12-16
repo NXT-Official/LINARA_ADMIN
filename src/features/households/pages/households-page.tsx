@@ -24,7 +24,7 @@ const columns: Column<HouseholdRow>[] = [
       <div className="min-w-0">
         <RowLink to={`/households/${h.householdId}`}>{h.name}</RowLink>
         <div className="truncate text-xs text-muted-foreground">
-          {h.primaryManagerName ?? "No primary manager"}
+          {h.primaryManagerName ?? "No main manager"}
         </div>
       </div>
     ),
@@ -36,7 +36,7 @@ const columns: Column<HouseholdRow>[] = [
     cell: (h) => (h.lastActivityAt ? formatRelativeDay(h.lastActivityAt) : "No tasks yet"),
   },
   { key: "managers", header: "Managers", align: "right", cell: (h) => h.managers },
-  { key: "helpers", header: "Helpers working", align: "right", cell: (h) => h.helpersActive },
+  { key: "helpers", header: "Members working", align: "right", cell: (h) => h.helpersActive },
   { key: "created", header: "Created", mobile: "hidden", cell: (h) => formatDate(h.createdAt) },
 ];
 

@@ -2,8 +2,8 @@ import type { Payment, Subscription } from "./billing.types";
 
 /**
  * Sample households on the sample catalog (D40, D47). Amounts are centavos
- * at the placeholder prices: Normal ₱199 a month or ₱1,990 a year, Premium
- * ₱399 or ₱3,990; an extra kasambahay ₱50 a month, an extra household ₱100.
+ * at the placeholder prices: Pro ₱199 a month or ₱1,990 a year, Premium
+ * ₱399 or ₱3,990; an extra member ₱50 a month, an extra household ₱100.
  */
 const gcash = (ending: string) => ({ channel: "GCASH" as const, ending });
 const maya = (ending: string) => ({ channel: "MAYA" as const, ending });

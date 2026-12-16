@@ -119,7 +119,7 @@ function UserDetailView({ user, refresh }: { user: UserDetail; refresh: ReactNod
           {user.kind === "helper" ? (
             <Surface
               title="Jobs"
-              description="Every household this helper works or worked in."
+              description="Every household this member works or worked in."
               flush
             >
               {user.jobs.length === 0 ? (

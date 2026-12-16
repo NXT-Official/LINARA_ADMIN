@@ -54,11 +54,11 @@ export function PayoutsPage({ initial = {} }: { initial?: PayoutFilters }) {
   const columns: Column<PayoutProblem>[] = [
     {
       key: "helper",
-      header: "Helper",
+      header: "Member",
       mobile: "primary",
       cell: (p) => (
         <span className="font-semibold break-words text-foreground">
-          {p.helperName ?? "Unknown helper"}
+          {p.helperName ?? "Unknown member"}
         </span>
       ),
     },
@@ -98,7 +98,7 @@ export function PayoutsPage({ initial = {} }: { initial?: PayoutFilters }) {
       header: "Amount",
       cell: (p) => (
         <HiddenValue
-          what={`${p.helperName ?? "this helper"}'s payout amount`}
+          what={`${p.helperName ?? "this member"}'s payout amount`}
           reveal={() => revealAmount(p.attemptId)}
         />
       ),
@@ -135,7 +135,7 @@ export function PayoutsPage({ initial = {} }: { initial?: PayoutFilters }) {
     <>
       <PageHeader
         title="Payouts"
-        description="Wage payouts that failed, came back unclear, have been sending for over an hour, got no answer from Xendit in a day, or that a helper says she never received when paid directly. This screen only reads Linara's records and can't change a payout."
+        description="Wage payouts that failed, came back unclear, have been sending for over an hour, got no answer from Xendit in a day, or that a member says they never received when paid directly. This screen only reads Linara's records and can't change a payout."
         actions={
           <>
             <RefreshButton queryKeys={[["payouts"]]} updatedAt={dataUpdatedAt} />

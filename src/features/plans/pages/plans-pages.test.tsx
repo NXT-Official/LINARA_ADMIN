@@ -46,8 +46,8 @@ describe("PlansPage (D47)", () => {
     const names = table("Plans")
       .getAllByRole("link")
       .map((a) => a.textContent);
-    expect(names).toEqual(["Free", "Normal", "Premium"]);
-    // Normal and Premium carry placeholder prices; household counts come from the subscriptions.
+    expect(names).toEqual(["Free", "Pro", "Premium"]);
+    // Pro and Premium carry placeholder prices; household counts come from the subscriptions.
     expect(table("Plans").getAllByText("Placeholder price")).toHaveLength(2);
     const free = table("Plans").getByText("Free").closest("tr")!;
     expect(within(free).getByText("1 household")).toBeInTheDocument();
@@ -61,7 +61,7 @@ describe("PlansPage (D47)", () => {
     const names = table("Plans")
       .getAllByRole("link")
       .map((a) => a.textContent);
-    expect(names).toEqual(["Free", "Premium", "Normal"]);
+    expect(names).toEqual(["Free", "Premium", "Pro"]);
   });
 
   it("doesn't present the Linara team's Staff pay & HR as something plans include (D50)", () => {
@@ -157,12 +157,12 @@ describe("PlanPage (D47)", () => {
 
   it("a change to a published plan saves as the next version, and Discard puts it back", () => {
     render(<PlanPage planId="free" />);
-    const kasambahay = screen.getByLabelText("Kasambahay");
-    type(kasambahay, "2");
+    const members = screen.getByLabelText("Members");
+    type(members, "2");
     expect(screen.getByText(/The 1 household on version 1 keeps it/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Discard" }));
-    expect(screen.getByLabelText("Kasambahay")).toHaveValue("1");
-    type(screen.getByLabelText("Kasambahay"), "2");
+    expect(screen.getByLabelText("Members")).toHaveValue("1");
+    type(screen.getByLabelText("Members"), "2");
     fireEvent.click(screen.getByRole("button", { name: "Save as version 2" }));
     // In the publishing panel and at the top of the history.
     expect(screen.getAllByText("Version 2")).toHaveLength(2);
@@ -196,7 +196,7 @@ describe("PlanPage (D47)", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps a kasambahay's leave, rest owed and record on, and won't let them be unticked", () => {
+  it("keeps a member's leave, rest owed and record on, and won't let them be unticked", () => {
     render(<PlanPage planId="free" />);
     for (const name of ["Leave and rest days", "After-hours ledger", "Work record export"]) {
       const box = screen.getByLabelText(name) as HTMLInputElement;
@@ -236,7 +236,7 @@ describe("SwitchesPage (D47, D50)", () => {
 describe("PlanPage features (D50)", () => {
   it("doesn't list Staff pay & HR among a plan's features", () => {
     render(<PlanPage planId="premium" />);
-    expect(screen.getByText("Remote admin")).toBeInTheDocument();
+    expect(screen.getByText("Remote manager")).toBeInTheDocument();
     expect(screen.queryByText("Staff pay & HR")).toBeNull();
   });
 });

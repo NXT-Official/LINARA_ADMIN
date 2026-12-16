@@ -122,7 +122,7 @@ describe("DashboardPage (FR-DB-1 to FR-DB-3, FR-DB-8, FR-DB-9)", () => {
     expect(households).toHaveTextContent("1 new this week, 3 this month");
     expect(screen.getByRole("link", { name: /Active in the last 7 days/ })).toHaveTextContent("5");
     expect(screen.getByRole("link", { name: /^Managers/ })).toHaveAttribute("href", "/users");
-    expect(screen.getByRole("link", { name: /Helpers working/ })).toHaveTextContent(
+    expect(screen.getByRole("link", { name: /Members working/ })).toHaveTextContent(
       "1 invited, 2 ended",
     );
   });

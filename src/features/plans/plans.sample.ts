@@ -5,7 +5,7 @@ import type { CatalogState, Feature, FeatureKey, LimitKey } from "./plans.types"
 /** The features the apps can lock today, in the order the plan screen lists them. */
 export const FEATURES: Feature[] = [
   { key: "tasks", name: "Tasks and the Board", description: "Daily tasks, routines and SOPs." },
-  { key: "quick_utos", name: "Quick Utos", description: "Short instructions sent to staff." },
+  { key: "quick_utos", name: "Quick requests", description: "Short instructions sent to members." },
   { key: "schedule", name: "Schedule", description: "Shifts, appointments and availability." },
   { key: "pantry", name: "Pantry and groceries", description: "Stock, restocks and market runs." },
   {
@@ -20,23 +20,23 @@ export const FEATURES: Feature[] = [
     description: "Extra hours worked and how they're settled.",
     everyPlan: "It's how her rest owed is kept and given back, so it stays on every plan.",
   },
-  { key: "teams_labels", name: "Teams and labels", description: "Grouping staff in big homes." },
+  { key: "teams_labels", name: "Teams and labels", description: "Grouping members in big homes." },
   {
     key: "remote_admin",
-    name: "Remote admin",
+    name: "Remote manager",
     description: "A manager abroad who follows and approves.",
   },
   {
     key: "work_record",
     name: "Work record export",
-    description: "A helper's record as a PDF.",
+    description: "A member's record as a PDF.",
     everyPlan: "Her record is hers to keep, so it stays on every plan.",
   },
 ];
 
 export const LIMIT_LABEL: Record<LimitKey, { one: string; many: string; field: string }> = {
   households: { one: "household", many: "households", field: "Households" },
-  kasambahay: { one: "kasambahay", many: "kasambahay", field: "Kasambahay" },
+  kasambahay: { one: "member", many: "members", field: "Members" },
   co_managers: { one: "co-manager", many: "co-managers", field: "Co-managers" },
 };
 
@@ -59,7 +59,7 @@ const FIRST_PUBLISHED = [
 ];
 
 /**
- * The three launch plans from the subscription summary. Normal's and
+ * The three launch plans from the subscription summary. Pro's and
  * Premium's prices are placeholders so the Subscriptions preview has paid
  * plans to show; marketing sets the real ones.
  */
@@ -85,8 +85,8 @@ export const SAMPLE_CATALOG: CatalogState = {
       displayOrder: 2,
       pricePlaceholder: true,
       content: {
-        name: "Normal",
-        description: "All the essentials for a household and its staff.",
+        name: "Pro",
+        description: "All the essentials for a household and its members.",
         prices: { monthly: 19_900, annual: 199_000, one_time: null },
         trialDays: 14,
         features: all(ESSENTIAL),
@@ -101,7 +101,7 @@ export const SAMPLE_CATALOG: CatalogState = {
       pricePlaceholder: true,
       content: {
         name: "Premium",
-        description: "Everything in Normal, plus the advanced features.",
+        description: "Everything in Pro, plus the advanced features.",
         prices: { monthly: 39_900, annual: 399_000, one_time: null },
         trialDays: 14,
         features: all(FEATURES.map((f) => f.key)),
@@ -121,7 +121,7 @@ export const SAMPLE_CATALOG: CatalogState = {
     },
     {
       id: "extra_kasambahay",
-      name: "Extra kasambahay",
+      name: "Extra member",
       limitKey: "kasambahay",
       step: 1,
       monthlyPrice: 5_000,

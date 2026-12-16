@@ -57,7 +57,7 @@ function NewPlanDialog() {
       }}
     >
       {(id) => (
-        <Field label="Name" htmlFor={id("name")} hint="What households see, like Family or Pro.">
+        <Field label="Name" htmlFor={id("name")} hint="What households see, like Pro or Premium.">
           <Input
             id={id("name")}
             value={name}
